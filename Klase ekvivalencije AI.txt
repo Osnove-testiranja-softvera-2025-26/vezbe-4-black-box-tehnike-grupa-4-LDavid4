@@ -1,0 +1,72 @@
+# Transkript konverzacije — Klase ekvivalencije (Poštarina)
+
+**Datum:** 08. april 2026.  
+**Tema:** QA analiza — Particionisanje klasa ekvivalencije za online IT prodavnicu
+
+---
+
+## Korisnik
+
+**Context:**  
+Online prodavnica IT opreme naplaćuje poštarinu: 195 za narudžbe do 1500, 295 za narudžbe 1500–5000, iznad 5000 je besplatno.
+
+**Objective:**  
+Definiši validne i nevalidne klase ekvivalencije sa predstavnicima i očekivanim izlazima.
+
+**Style:**  
+ASCII Tabela sa kolonama: Klasa, Tip, Opis, Predstavnik, Očekivani izlaz.
+
+**Tone:**  
+Tehnički, kao u QA dokumentaciji.
+
+**Audience:**  
+QA inženjeri / studenti testiranja softvera.
+
+**Response:**  
+Min. 3 validne i 2 nevalidne klase + kratko objašnjenje nevalidnih.
+
+---
+
+## Asistent
+
+### Analiza klasa ekvivalencije — Poštarina IT prodavnice
+
+| Klasa | Tip     | Opis                                          | Predstavnik   | Očekivani izlaz              |
+|-------|---------|-----------------------------------------------|---------------|------------------------------|
+| EC1   | VALID   | Iznos narudžbe < 1500 KM                      | 999.00        | Poštarina: 195 KM            |
+| EC2   | VALID   | 1500 ≤ iznos ≤ 5000 KM                        | 3 000.00      | Poštarina: 295 KM            |
+| EC3   | VALID   | Iznos narudžbe > 5000 KM                      | 7 500.00      | Poštarina: 0 KM (besplatno)  |
+| EC4   | INVALID | Iznos ≤ 0 (nula ili negativan broj)           | -50.00 / 0.00 | Greška validacije (odbijanje)|
+| EC5   | INVALID | Iznos nije numerički (alfanumerički unos)      | "abc123"      | Greška tipa podatka (odbijanje)|
+
+#### Napomena o nevalidnim klasama
+
+- **EC4** — Narudžba s iznosom 0 ili negativnim iznosom nije poslovno smislena. Sistem mora odbiti takav unos i prikazati poruku o grešci, jer nijedan cjenovni razred ne pokriva ovaj slučaj.
+- **EC5** — Alfanumerički ili tekstualni unos nije podržan tip podatka za polje iznosa. Očekuje se da sistem izvrši validaciju tipa i vrati grešku prije primjene bilo kakve logike poštarine.
+
+---
+
+#### Kratko objašnjenje logike particije
+
+Granice `1500` i `5000` definišu tri validne particije koje pokrivaju cijeli skup pozitivnih vrijednosti. Svaki predstavnik odabran je iz sredine particije kako bi se izbjegla osjetljivost na granične vrijednosti — to je posao **boundary value analysis (BVA)** koja se radi kao posebna tehnika uz ovu.
+
+Za granične slučajeve preporučuje se dodati eksplicitne test slučajeve:
+
+| Granična vrijednost | Očekivani izlaz       |
+|---------------------|-----------------------|
+| 1 499.99            | Poštarina: 195 KM     |
+| 1 500.00            | Poštarina: 295 KM     |
+| 5 000.00            | Poštarina: 295 KM     |
+| 5 000.01            | Poštarina: 0 KM       |
+
+> Poslovni zahtjev ne specificira eksplicitno jesu li granice inclusive ili exclusive za oba intervala — ovo treba razjasniti s Product Ownerom prije finalizacije test slučajeva.
+
+---
+
+## Korisnik
+
+Napravi mi transcript konverzacije i sačuvaj ga u .md fajl
+
+---
+
+*Kraj transkripta.*
