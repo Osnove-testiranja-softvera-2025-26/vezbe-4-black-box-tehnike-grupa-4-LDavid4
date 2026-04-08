@@ -1,0 +1,13 @@
+Validne klase:
+
+   ULAZ         IZLAZ
+
+ [1, 1500]   ->  195              PREDSTAVNIK: 1000;
+[1501, 5000] ->  295              PREDSTAVNIK: 3500;
+  [5001+]    ->   0               PREDSTAVNIK: 6000;
+
+
+Nevalidne klase:
+
+[1 < ]       -> nevalidno (0, negativni brojevi)           PREDSTAVNIK: -10
+Karakter     -> nevalidno (slova, specijalni znakovi...)   PREDSTAVNIK: A
